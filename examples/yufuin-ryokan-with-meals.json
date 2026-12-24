@@ -1,0 +1,13 @@
+{
+  "search": "由布院",
+  "checkIn": "2027-02-16",
+  "checkOut": "2027-02-17",
+  "sortBy": "review_score",
+  "mealTypes": [
+    "breakfast_and_dinner"
+  ],
+  "roomTypes": [
+    "japanese_style"
+  ],
+  "maxItems": 50
+}

@@ -1,0 +1,9 @@
+{
+  "search": "新宿",
+  "checkIn": "2027-02-16",
+  "checkOut": "2027-02-17",
+  "adults": 1,
+  "sortBy": "price_low_to_high",
+  "maxPrice": 15000,
+  "maxItems": 50
+}
