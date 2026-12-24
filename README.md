@@ -2,20 +2,25 @@
 
 Download hotel and ryokan prices from JTB (jtb.co.jp) for any destination in Japan and your travel dates as JSON, CSV or Excel. Flight + hotel and train + hotel packages work too.
 
+JTB (Japan Travel Bureau) is one of Japan's largest travel companies. Its domestic site is in Japanese.
+
 These examples use the [JTB Japan Hotel Scraper](https://apify.com/knagymate/jtb-scraper), a hosted Actor on Apify. You need a free Apify account and an API token; you don't have to host anything. The repository holds client examples only, the Actor itself runs on Apify.
 
 > **Disclosure:** I am the author and maintainer of this Actor. This project is independent and is not affiliated with or endorsed by JTB.
 
 ## What you get
 
-- Lowest price per adult for the whole stay, tax included, and the total price for hotel-only searches
-- For packages, the plan behind the lowest price: room type, room size and meals
-- Outbound and return flights of flight + hotel packages, and the train route of train + hotel packages
-- JTB guest score (0-100) with sub-scores, and the Rakuten Travel rating where JTB shows one
-- Hot spring, open-air bath, large bath, parking and Wi-Fi flags
-- Address, coordinates, access information, description and photo links
+- **Lowest price per adult** for the whole stay, tax included, and the total price for hotel-only searches (`pricePerAdult`, `totalPrice`)
+- **Three search types**: hotel only, flight + hotel, or train + hotel (`searchType`)
+- **Plan behind the lowest price** of a package: room type, room size and meals (`cheapestPlan`)
+- **Flights or train route** of the package (`outboundFlight`, `returnFlight`, `trainRoute`)
+- **JTB guest score** from 0 to 100 with sub-scores (`reviewScore`, `reviewSubScores`)
+- **Rakuten Travel rating** where JTB shows one (`rakutenReviewScore`)
+- **Hot spring, open-air bath**, large bath, parking and Wi-Fi flags (`facilities`)
+- **Address, coordinates**, access information, description and photo links (`address`, `location`, `accessInfo`, `images`)
+- **Filters and sorting** by price, meals, room type and guest score (`maxPrice`, `mealTypes`, `roomTypes`, `reviewScores`, `sortBy`)
 
-All fields are described in [FIELDS.md](FIELDS.md). [sample/sample.csv](sample/sample.csv) has 60 real rows.
+[FIELDS.md](FIELDS.md) describes every input and output field, with types, defaults and allowed values. [sample/sample.csv](sample/sample.csv) has 60 real rows.
 
 ## Who it is for
 
@@ -102,21 +107,9 @@ python to_csv.py <dataset ID> results.csv
 python to_csv.py <dataset ID> results.xlsx
 ```
 
-## What it costs
-
-You pay per result plus a small start fee. ~1,000 properties ≈ $5.00 on the Free plan.
-
-| Results | Free plan | Gold plan and above, about |
-|---|---|---|
-| 50 properties | $0.25 | $0.10 |
-| 1,000 properties | $5.00 | $2.00 |
-| 10,000 properties | $50.00 | $20.00 |
-
-Prices as of December 2026; the [Store page](https://apify.com/knagymate/jtb-scraper) always shows the current ones. The examples stop at 50 properties, and the quick start scripts also set a $0.50 limit per run.
-
 ## Use cases
 
-Paste one of these inputs into the Actor's JSON input in Apify Console, or use it as the input in the scripts above. The dates are examples, so set your own.
+Paste one of these inputs into the Actor's JSON input in Apify Console, or use it as the input in the scripts above. The dates are examples, so set your own. Every example stops at 50 properties or fewer.
 
 | Use case | What it does | Input | Store |
 |---|---|---|---|
@@ -126,6 +119,12 @@ Paste one of these inputs into the Actor's JSON input in Apify Console, or use i
 | Compare train + hotel packages | One night in Kyoto with the train from Tokyo, lowest price per adult first. | [kyoto-train-hotel.json](examples/kyoto-train-hotel.json) | [Run it](https://apify.com/knagymate/jtb-scraper) |
 | Monitor cherry blossom rates | Kyoto prefecture for a weekend in the cherry blossom season, with the filter for a guest score of 90 or more. A few places without a JTB score can appear too. Schedule it to see how prices change. | [cherry-blossom-rates.json](examples/cherry-blossom-rates.json) | [Run it](https://apify.com/knagymate/jtb-scraper) |
 
+## Integrations
+
+- **Make, Zapier and n8n**: send new prices to Google Sheets or Slack and compare `pricePerAdult` by `propertyId`.
+- **Apify API**: start runs and read results from your own code, as in the scripts above.
+- **AI agents**: let an assistant search Japanese hotels and ryokan through the [Apify MCP server](https://mcp.apify.com).
+
 ## FAQ
 
 **What are the limits?** One destination per run (prefecture, city, onsen town or area) and stays of up to 14 nights. JTB links and names of single hotels are not supported. The Actor returns 100 properties by default; `maxItems` changes that. A search can return fewer if fewer places match.
@@ -134,7 +133,7 @@ Paste one of these inputs into the Actor's JSON input in Apify Console, or use i
 
 **Can I get the results in English?** No. Names, addresses and plans are in Japanese, as on JTB, and prices are in Japanese yen. You can type prefectures and many popular places in English; Japanese names give the most precise match.
 
-**What differs between hotel-only and package searches?** `totalPrice` comes only with hotel-only searches. `cheapestPlan` was filled only for packages in our test runs. Flights come with `air_hotel` (one outbound and one return flight per search, the same for every hotel) and the train route with `train_hotel`.
+**What differs between hotel-only and package searches?** `totalPrice` comes only with hotel-only searches. `cheapestPlan` comes only with packages. Flights come with `air_hotel` (one outbound and one return flight per search, the same for every hotel) and the train route with `train_hotel`.
 
 **Which formats can I export?** JSON, CSV, Excel, XML, HTML and RSS from Apify Console or the API, or CSV and Excel with `to_csv.py`.
 
@@ -146,6 +145,10 @@ Paste one of these inputs into the Actor's JSON input in Apify Console, or use i
 
 - [Ikyu.com Reviews Scraper](https://apify.com/knagymate/ikyu-com-reviews-scraper): reviews of Japanese hotels and ryokan.
 - [Agoda Hotel Scraper](https://apify.com/knagymate/fast-agoda-scraper): hotel prices on Agoda.
+
+## Support
+
+Found a bug or need another field? Open an issue on the [Issues tab of the Actor](https://apify.com/knagymate/jtb-scraper/issues). The [Store page](https://apify.com/knagymate/jtb-scraper) also shows the current price.
 
 ## License
 
